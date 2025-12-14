@@ -1,0 +1,220 @@
+
+
+
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<main>
+  
+  <!-- Hero Area -->
+  <div class="slider-area">
+    <div class="single-slider slider-height2 d-flex align-items-center">
+      <div class="container">
+        <div class="row">
+          <div class="col-xl-12">
+            <div class="hero-cap text-center">
+              <h2>Cart List</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Cart Area -->
+  <section class="cart_area section_padding">
+    <div class="container">
+      <div class="cart_inner">
+        <div class="table-responsive">
+          <table class="table">
+            
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            
+            <tbody>
+              
+              {% if items %}
+              {% for item in items %}
+              <tr>
+                <td>
+                  <div class="media">
+                    <div class="d-flex">
+                      <img src="{{ item.product.image.url }}" width="100">
+                    </div>
+                    <div class="media-body">
+                      <p>{{ item.product.name }}</p>
+                    </div>
+                  </div>
+                </td>
+                
+                <td>
+                  <h5>₹ {{ item.product.price }}</h5>
+                </td>
+                
+                <!-- ✅ QUANTITY WITH + / − -->
+                <td>
+                  <div class="product_count d-flex align-items-center">
+                    
+                    <a href="{% url 'decrease_quantity' item.id %}" class="btn btn-light px-2">
+                      <i class="ti-minus"></i>
+                    </a>
+                    
+                    <span style="margin: 0 12px; font-weight:600;">
+                      {{ item.quantity }}
+                    </span>
+                    
+                    <a href="{% url 'increase_quantity' item.id %}" class="btn btn-light px-2">
+                      <i class="ti-plus"></i>
+                    </a>
+                    
+                  </div>
+                </td>
+                
+                <td>
+                  <h5>₹ {{ item.total_price }}</h5>
+                </td>
+              </tr>
+              {% endfor %}
+              
+              <!-- SUBTOTAL -->
+              <tr>
+                <td></td>
+                <td></td>
+                <td><h5>Subtotal</h5></td>
+                <td><h5>₹ {{ total }}</h5></td>
+              </tr>
+              
+              {% else %}
+              <tr>
+                <td colspan="4" class="text-center">
+                  <h4>Your cart is empty</h4>
+                </td>
+              </tr>
+              {% endif %}
+              
+            </tbody>
+            
+          </table>
+          
+          <div class="checkout_btn_inner float-right">
+            <a class="btn_1" href="{% url 'checkout' %}">Buy Now</a>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+  
+</main>
+{% endblock %}
+
+
+
+{% comment %} 
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<main>
+
+  <!-- Hero Area -->
+  <div class="slider-area">
+    <div class="single-slider slider-height2 d-flex align-items-center">
+      <div class="container">
+        <div class="row">
+          <div class="col-xl-12">
+            <div class="hero-cap text-center">
+              <h2>Cart List</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Area -->
+  <section class="cart_area section_padding">
+    <div class="container">
+      <div class="cart_inner">
+        <div class="table-responsive">
+          <table class="table">
+
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              {% if items %}
+                {% for item in items %}
+                <tr>
+                  <td>
+                    <div class="media">
+                      <div class="d-flex">
+                        <img src="{{ item.product.image.url }}" width="100">
+                      </div>
+                      <div class="media-body">
+                        <p>{{ item.product.name }}</p>
+                      </div>
+                    </div>
+                  </td>
+
+                  <td>
+                    <h5>₹ {{ item.product.price }}</h5>
+                  </td>
+
+                  <td>
+                    <h5>{{ item.quantity }}</h5>
+                  </td>
+
+                  <td>
+                    <h5>₹ {{ item.total_price }}</h5>
+                  </td>
+                </tr>
+                {% endfor %}
+
+                <!-- SUBTOTAL -->
+                <tr>
+                  <td></td>
+                  <td></td>
+                  <td><h5>Subtotal</h5></td>
+                  <td><h5>₹ {{ total }}</h5></td>
+                </tr>
+
+              {% else %}
+                <tr>
+                  <td colspan="4" class="text-center">
+                    <h4>Your cart is empty</h4>
+                  </td>
+                </tr>
+              {% endif %}
+
+            </tbody>
+
+          </table>
+
+          <div class="checkout_btn_inner float-right">
+            <a class="btn_1" href="{% url 'shop' %}">Continue Shopping</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+{% endblock %} {% endcomment %}
